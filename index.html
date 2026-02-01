@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Baby 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{
+  width:100%;height:100%;
+  overflow:hidden;
+  font-family:'DM Sans',sans-serif;
+  background:#0b0b0f;
+  cursor:pointer;
+}
+
+/* BACKGROUND */
+.bg{
+  position:fixed;inset:0;
+  background:
+    radial-gradient(circle at top,#ff9bb8 0%,transparent 40%),
+    linear-gradient(#0b0b0f,#14001c);
+  animation:bgMove 30s linear infinite;
+}
+@keyframes bgMove{
+  from{background-position:0 0}
+  to{background-position:400px 400px}
+}
+
+/* STARS */
+.star{
+  position:absolute;
+  width:2px;height:2px;
+  background:white;opacity:.8;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  from{transform:translateY(-10px);opacity:1}
+  to{transform:translateY(110vh);opacity:0}
+}
+
+/* SCENES */
+.scene{
+  position:absolute;inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+  padding:24px;
+  opacity:0;
+  transition:opacity 1s ease;
+}
+.scene.active{opacity:1}
+
+/* CAT */
+.cat{
+  width:240px;
+  margin-bottom:24px;
+  animation:enter .8s ease, float 3s ease-in-out infinite;
+}
+@keyframes enter{
+  from{transform:translateY(24px);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-14px)}
+}
+
+.text{
+  font-size:22px;
+  line-height:1.6;
+  max-width:420px;
+}
+
+/* BUTTONS */
+.buttons{
+  margin-top:32px;
+  display:flex;
+  gap:20px;
+}
+button{
+  padding:14px 34px;
+  border:none;
+  border-radius:16px;
+  font-size:14px;
+  background:#ff5f8f;
+  color:white;
+}
+button.no{
+  background:#777;
+  position:relative;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<audio id="bgm" loop>
+  <source src="assets/music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SCENES -->
+<div class="scene active">
+  <img class="cat" src="assets/cat1.png">
+  <div class="text">
+    hey baby…<br>
+    you came into my life<br>
+    at the right time.
+  </div>
+</div>
+
+<div class="scene">
+  <img class="cat" src="assets/cat2.png">
+  <div class="text">
+    i like you<br>
+    just being yourself.
+  </div>
+</div>
+
+<div class="scene">
+  <img class="cat" src="assets/cat3.png">
+  <div class="text">
+    so please…<br>
+    always love yourself first.
+  </div>
+</div>
+
+<div class="scene">
+  <img class="cat" src="assets/cat4.png">
+  <div class="text">
+    baby…<br>
+    will you be my valentine?
+  </div>
+  <div class="buttons">
+    <button onclick="yes()">YES 💗</button>
+    <button class="no" onclick="run(this)">NO</button>
+  </div>
+</div>
+
+<script>
+/* STARS */
+for(let i=0;i<90;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  s.style.left=Math.random()*100+'%';
+  s.style.animationDuration=3+Math.random()*6+'s';
+  s.style.animationDelay=Math.random()*5+'s';
+  document.body.appendChild(s);
+}
+
+/* SCENE + MUSIC CONTROL */
+const scenes=document.querySelectorAll('.scene');
+const music=document.getElementById('bgm');
+let idx=0;
+let musicStarted=false;
+
+document.body.addEventListener('click',()=>{
+  if(!musicStarted){
+    music.volume=0;
+    music.play();
+    musicStarted=true;
+
+    let v=0;
+    const fade=setInterval(()=>{
+      v+=0.02;
+      music.volume=Math.min(v,0.5);
+      if(v>=0.5) clearInterval(fade);
+    },100);
+  }
+
+  if(idx<scenes.length-1){
+    scenes[idx].classList.remove('active');
+    idx++;
+    scenes[idx].classList.add('active');
+  }
+});
+
+/* NO BUTTON RUN */
+function run(btn){
+  btn.style.transform=
+    `translate(${Math.random()*140-70}px,${Math.random()*90-45}px)`;
+}
+
+/* YES ENDING */
+function yes(){
+  document.body.innerHTML=`
+    <div class="bg"></div>
+    <div class="scene active">
+      <img class="cat" src="assets/cat1.png">
+      <div class="text">
+        yay 💗<br>
+        happy valentine, baby.<br>
+        always be my side, pwease.
+      </div>
+    </div>`;
+}
+</script>
+
+</body>
+</html>
